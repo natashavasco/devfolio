@@ -1,9 +1,11 @@
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { fireEvent, render, screen } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+test("opens the XYZ Reality page from the home page", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /natasha's devfolio/i }));
+  expect(
+    screen.getByRole("heading", { name: "XYZ Reality" })
+  ).toBeInTheDocument();
+  expect(screen.getByRole("navigation")).toBeInTheDocument();
 });
