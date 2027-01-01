@@ -6,7 +6,6 @@ import {
 } from "react-router-dom";
 import { XyzRealityPage, HomePage } from "./pages";
 import { SideBar } from "./components";
-import styles from "./components/tabBar/TabBar.module.css";
 
 const AppLayout = () => {
   const location = useLocation();
